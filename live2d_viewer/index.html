@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Live2D Viewer (LipSync + Expressions + Motions)</title>
+	<style>
+		html, body { margin: 0; height: 100%; background: #111; color: #eee; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+		#toolbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(0,0,0,0.6); padding: 8px; display: flex; gap: 8px; align-items: center; z-index: 10; }
+		#stage { position: absolute; inset: 0; top: 48px; }
+		select, button, input { background: #222; color: #eee; border: 1px solid #444; padding: 6px 8px; border-radius: 4px; }
+	</style>
+	<script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.8/dist/browser/pixi.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.5.1/dist/index.min.js"></script>
+</head>
+<body>
+	<div id="toolbar">
+		<label>Model3.json: <input id="modelPath" size="40" placeholder="./model/YourModel.model3.json" /></label>
+		<button id="loadBtn">Load</button>
+		<label>Expression: <select id="exprSelect"><option value="">(なし)</option></select></label>
+		<label>Motion group: <select id="motionGroup"></select></label>
+		<label>Index: <input id="motionIndex" type="number" value="0" min="0" style="width:64px"/></label>
+		<button id="playMotionBtn">Play</button>
+		<span id="wsStatus">WS: -</span>
+	</div>
+	<canvas id="stage"></canvas>
+	<script src="./main.js"></script>
+</body>
+</html>
